@@ -88,3 +88,6 @@ Facebook／Instagram／X／Threads／通用五種，各自定義 `charMin`/`char
 ## 部署
 
 已推公開 GitHub repo：<https://github.com/M255525/social-post-grader>，已用 `.github/workflows/deploy-pages.yml`（Actions 部署模式，`gh api repos/M255525/social-post-grader/pages -f build_type=workflow` 啟用，比照 `workspace-git-repos` 記載的「不要用 legacy branch-source」慣例）啟用 GitHub Pages：<https://m255525.github.io/social-post-grader/>（2026-08-27 上線，已用 Playwright 對正式網址驗證頁面正常渲染）。頁尾已加訪客次數計數器（`visitor-badge.laobi.icu`，`page_id=m255525.socialpostgrader`）。
+
+## AI 備援
+**AI 備援共用檔 `ai-backup.js`**（2026-12-30 加，正本在 `小工具/tool-scaffold/template/`，改正本後跑 `node ai-backup-sync.mjs --write`，不要直接改這份）：攔截送往 6 家 AI 官方網址的請求——停用的舊模型名稱自動換新、額度用完／忙碌／下架時換同一家其他模型（Gemini 都有免費額度的全試，其他家只往更便宜的換）、失敗時丟出中文原因與處理方法；要在其他程式之前載入。
